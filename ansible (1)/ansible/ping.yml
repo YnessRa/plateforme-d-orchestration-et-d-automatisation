@@ -1,0 +1,5 @@
+---
+  - hosts: PE22
+    tasks:
+      - name : ping host
+        ping:

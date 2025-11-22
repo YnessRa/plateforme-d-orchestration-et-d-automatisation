@@ -1,0 +1,6 @@
+---
+interfacesl2vpns:
+  - name: ETH 3/0
+    description: test
+    ipotherside: 222.222.222.222
+    pseudowire: 10

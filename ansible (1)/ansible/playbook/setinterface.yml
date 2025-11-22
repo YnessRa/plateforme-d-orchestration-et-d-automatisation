@@ -1,0 +1,9 @@
+---
+- name: Config PE interface from text file
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: ADD interface
+      ios_config:
+        src: '/etc/ansible/config_txt/setinterface/interface.txt'

@@ -1,0 +1,11 @@
+
+
+
+
+
+
+
+	pseudowire-class test
+	encapsulation mpls
+
+

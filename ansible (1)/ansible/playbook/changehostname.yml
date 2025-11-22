@@ -1,0 +1,9 @@
+---
+- name: change hostname
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: change hostname from file txt 
+      ios_config:
+        src: '/etc/ansible/config_txt/changehostname/hostname.txt'

@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<form id="client-form" method="POST">
+  {% csrf_token %}
+  <input type="hidden" id="json_data" name="json_data" />
+
+  <div class="container pt-2 my-3 ">
+    <div id="form-number">
+      <h1 class="w-100 text-center">Ajout L3VPN</h1>
+      <div class="row mb-4">
+        <div class="col-6 mx-auto">
+          <div class="form-outline my-2">
+            <label class="form-label">VRF:</label>
+            <input type="text" placeholder="client..." name="vrf" id="vrf" class="form-control" />
+          </div>
+      
+          <div class="form-outline my-2">
+            <label class="form-label">Route Distingushers</label>
+            <div class="row">
+              <div class="col">
+                <input type="text" placeholder="route dist..." name="rd" id="rd" class="form-control" />
+              </div>
+              <div class="col-1 d-flex justify-content-center align-items-center"></div>
+              <div class="col"></div>
+            </div>
+          </div>
+      
+          <div class="form-outline my-2">
+            <label class="form-label">Route Target</label>
+            <div class="row">
+              <div class="col">
+                <input type="text" placeholder="Route target..." name="rt" id="rt" class="form-control" />
+              </div>
+              <div class="col-1 d-flex justify-content-center align-items-center"></div>
+              <div class="col">
+              </div>
+            </div>
+          </div>
+      
+
+          <div class="form-outline my-2 ">
+            <label class="form-label" >nombres de routeurs a configurée:</label>
+            <input type="number" max="1" name="nbr" id="nbr" class="form-control" placeholder="nombre de routeurs..."/>
+            <span id="err-nbr" class="text-danger" style="display: none;">merci de verifier le nombre entre 1 et
+              <span>-</span></span>
+              <span id="err-nbr-form" class="text-danger" style="display: none;">tout les champs sont obligatoir</span>
+          </div>
+          <div class="form-outline my-2">
+            <label class="form-label">OSPF id</label>
+            <input type="text" required placeholder="id..." name="areaid" id="areaid" class="form-control"/>
+          </div>
+
+          <div class="col my-5">
+            <button id="submit-num" type="button" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Valider</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <div id="form-inputs">
+        <h1 class="w-100 text-center">Ajout Client</h1>
+        <!-- Text input -->
+        <div class="row mb-4">
+          <div class="col-6 mx-auto">
+            <div class="form-outline my-2">
+              <label class="form-label">Routeur PE:</label>
+              <select class="form-control form-control-lg" name="router_pe" id="select-router-pe">
+
+                {% for router in routers %}
+                <option value="{{router.1}}" id="router">{{router.0 }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+
+            <div class="form-outline my-2">
+              <label class="form-label">interface PE-CE</label>
+              <select class="form-control form-control-lg mx-auto" id="select-int_pe" name="int_pe">
+                {% for interface in interfaces_pe %}
+                <option value="{{interface.1}}">{{interface.0 }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-outline my-2">
+              <label class="form-label">IP interface PE-CE</label>
+              <input type="text" required placeholder="xxx.xxx.xxx.xxx" name="ip_pe" id="ip_pe" class="form-control"  
+                minlength="7" maxlength="15" size="15"
+                pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+            </div>
+
+            <div class="form-outline my-2">
+              <label class="form-label">Routeur CE:</label>
+              <select class="form-control form-control-lg" name="router_ce" id="select-router-ce">
+
+                {% for client in Clients %}
+                <option value="{{client.1}}" id="client">{{client.0 }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-outline my-2">
+              <label class="form-label">interface CE-PE</label>
+              <select class="form-control form-control-lg mx-auto" id="select-int_ce" name="int_ce">
+                {% for interface_ce in interfaces_ce %}
+                <option value="{{interface_ce.1}}">{{interface_ce.0 }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+
+            <div class="form-outline my-2">
+              <label class="form-label">Network CE-PE</label>
+              <input type="text" required placeholder="xxx.xxx.xxx.xxx" name="network" id="network" class="form-control"  
+                minlength="7" maxlength="15" size="15"
+                pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+            </div>
+
+
+
+          </div>
+        </div>
+        <span id="err-network" class="text-danger" style="display: none;">verfi network</span>
+        <span id="err-form" class="text-danger" style="display: none;">tout les champs sont obligatoi...</span>
+
+
+        <div class="row justify-content-center">
+          <div class="col-6 my-5 mx-auto">
+            <button type="button" id="form-next" class="btn btn-primary btn-block px-4">Suivant</button>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-6 my-5 mx-auto">
+            <button type="button" id="form-send" class="btn btn-success btn-block px-4">Envoyer</button>
+          </div>
+        </div>
+      </div>
+
+  </div>
+
+
+</form>
+  <script>
+
+    $(document).ready(function () {
+      let vrf_data = {}
+      let form_data = {};
+      let router_data = [];
+      let num_forms = 0;
+      let routers_count = $('#select-router-pe option').length;
+
+      
+      $('#nbr').attr('max', routers_count);
+      $('#err-nbr span').html(routers_count);
+
+      
+      $('#form-inputs').hide();
+
+      
+      $(document).on('click', '#submit-num', function (e) {
+        e.preventDefault();
+        let v = $('#nbr').val();
+        let vrf = $('#vrf').val();
+        let rd = $('#rd').val();
+        let rt = $('#rt').val();
+        let areaid = $("#areaid").val();
+
+
+        if (vrf && rd && rt && areaid) {
+       
+          if (v > 0 && v < (routers_count + 1)) {
+            vrf_data = {"vrf":vrf,"rd":rd,"rt":rt,"areaid":areaid };
+            num_forms = parseInt($('#nbr').val());
+            init_form(true);
+            if (num_forms == 1) {
+              $('#form-next').hide();
+            } else {
+              $('#form-send').hide();
+            }
+          } else {
+            $('#err-nbr').show();
+          }
+        } else {
+          $('#err-nbr-form').show();
+        }
+
+        
+      });
+
+      
+      $(document).on('click', '#form-next,#form-send', function (e) {
+        e.preventDefault();
+        console.log('click')
+
+        addform();
+        if (router_data.length == (num_forms - 1)) {
+          $('#form-next').hide();
+          $('#form-send').show();
+        }
+        if (router_data.length == num_forms) {
+          $('#json_data').val(JSON.stringify({
+            vrf_data,
+            router_data
+          }))
+          //console.log(vrf_data,router_data)
+          $('#client-form').submit();
+          return;
+        }
+        init_form();
+        console.log(router_data)
+
+      });
+
+
+
+      //a function who init or reset the form
+      function init_form(first = false) {
+        if (first) {
+          $('#form-number').hide();
+          $('#form-inputs').show();
+        }
+        $("#network").val('')
+      }
+
+      function addform() {
+          let router_pe =  $("#select-router-pe").val();
+          let int_pe =  $("#select-int_pe").val();
+          let ip =  $("#ip_pe").val();
+          let router_ce =  $("#select-router-ce").val();
+          let int_ce=  $("#select-int_ce").val();
+          let network =  $("#network").val();
+
+
+
+
+          $('#err-network').hide();
+          $('#err-form').hide();
+
+          if (router_pe && int_pe && ip && router_ce && int_ce && network) {
+            if (!verifIP(network) ) {
+              $('#err-network').show();
+              return ;
+            }    
+          } 
+        router_data.push({router_pe,int_pe,ip,router_ce,int_ce,network })
+        $("#select-router-pe option").each(function(){
+          if ($(this).val() == router_pe ) {
+            console.log(router_pe)
+             $(this).remove();
+            }
+          if ($(this).val() == router_ce ) {
+          console.log(router_ce)
+            $(this).remove();
+          }
+          
+        })
+      }
+    })
+    function verifIP(network) {
+            return /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(network)
+          }
+  </script>
+   {% endblock %}
+ 

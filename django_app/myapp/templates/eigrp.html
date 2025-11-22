@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container pt-2 my-3 ">
+  <form method="POST">
+    {% csrf_token %}
+    <h1 class="w-100 text-center">EIGRP-MNGMNT</h1>
+    <div class="col-6 mx-auto">
+      
+          <div class="form-outline my-2">
+            <label class="form-label">Routeur 1:</label>
+            <select class="form-control form-control-lg" name="router">
+                {% for router in routers %}
+                <option value="{{router.1}}">{{router.0 }}</option>
+                {% endfor %}
+            </select>
+          </div>
+
+
+
+          <div class="form-outline my-2">
+            <label class="form-label">Netwrok:</label>
+            <input type="text" placeholder="xxx.xxx.xxx.xxx" name="network" class="form-control"
+              pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+          </div>
+
+
+
+      <div class="col my-5">
+        <button type="submit" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Ajouter</button>
+      </div>
+    </div>
+  </form>
+
+
+</div>
+
+
+
+</form>
+</div>
+
+{% endblock %}

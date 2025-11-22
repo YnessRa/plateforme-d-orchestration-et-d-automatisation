@@ -1,0 +1,19 @@
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        unassigned      YES NVRAM  administratively down down    
+Ethernet1/0            10.10.121.2     YES NVRAM  up                    up      
+Ethernet1/1            192.168.21.1    YES NVRAM  up                    up      
+Ethernet1/2            192.168.22.1    YES NVRAM  up                    up      
+Ethernet1/3            unassigned      YES NVRAM  administratively down down    
+Ethernet2/0            unassigned      YES NVRAM  administratively down down    
+Ethernet2/1            unassigned      YES NVRAM  administratively down down    
+Ethernet2/2            unassigned      YES NVRAM  administratively down down    
+Ethernet2/3            unassigned      YES NVRAM  administratively down down    
+Ethernet3/0            unassigned      YES NVRAM  administratively down down    
+Ethernet3/1            unassigned      YES NVRAM  administratively down down    
+Ethernet3/2            unassigned      YES NVRAM  administratively down down    
+Ethernet3/3            unassigned      YES NVRAM  administratively down down    
+Ethernet4/0            192.168.60.1    YES NVRAM  up                    up      
+Ethernet4/1            unassigned      YES NVRAM  administratively down down    
+Ethernet4/2            unassigned      YES NVRAM  administratively down down    
+Ethernet4/3            192.168.30.1    YES NVRAM  up                    up      
+Loopback0              21.21.21.21     YES NVRAM  up                    up

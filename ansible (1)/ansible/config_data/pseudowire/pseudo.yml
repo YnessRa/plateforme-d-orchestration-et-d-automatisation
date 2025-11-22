@@ -1,0 +1,4 @@
+---
+pseudowires:
+  - pseudowire_class: test
+    encapsulation: mpls

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container pt-2 my-3 ">
+    <form method="POST">
+        {% csrf_token %}
+         <div class="col-6 mx-auto">
+         <h1 class="w-100 text-center">Ajout Interface</h1>
+            <div class="form-outline my-2">
+                <label class="form-label">Routeur:</label>
+                <select class="form-control form-control-lg" name="router">
+                    {% for router in routers %}
+                    <option value="{{router.1}}">{{router.0 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+
+            <div class="form-outline my-2">
+                <label class="form-label">Interface</label>
+                <select class="form-control form-control-lg mx-auto" id="select-int" name="int">
+                {% for interface in  interfaces_pe %}
+                  <option value="{{interface.1}}">{{interface.0 }}</option>
+
+                {% endfor %}
+      
+                </select>
+            </div>
+      
+              <div class="form-outline my-2">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" placeholder="description..." name="desc" id="desc" rows="2"></textarea>
+              </div>
+      
+      
+              <div class="form-outline my-2">
+                <label class="form-label">Adresse IP</label>
+                <input type="text" required placeholder="xxx.xxx.xxx.xxx" name="ip" id="ip" class="form-control"  minlength="7" maxlength="15" size="15"  pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+              </div>
+      
+      
+              <div class="form-outline my-2">
+                <label class="form-label">Masque</label>
+                <input type="text" placeholder="xxx.xxx.xxx.xxx" name="mask" id="mask" class="form-control" />
+              </div>
+            <div class="col my-5">
+            <button type="submit" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Ajouter</button>
+            </div>
+              
+
+    </form>
+
+
+</div>
+
+
+
+</form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,4 @@
+{% for ospf in ospfs %}
+router ospf {{ospf.id}}
+	network {{ospf.network}} 0.0.0.3 area 0
+{% endfor %}

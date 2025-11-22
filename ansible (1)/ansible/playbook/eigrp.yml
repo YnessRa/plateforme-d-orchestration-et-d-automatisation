@@ -1,0 +1,9 @@
+---
+- name: Config EIGRP
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: ADD route MNGMNT on PE to CE
+      ios_config:
+        src: '/etc/ansible/config_txt/eigrp/eigrp.txt'

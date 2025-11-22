@@ -1,0 +1,10 @@
+---
+- name: Config CE for l3vpn
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: ADD CE to vrf
+      ios_config:
+        src: '/etc/ansible/config_txt/l3vpn/datatxtce.txt'
+        save_when: changed

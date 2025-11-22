@@ -1,0 +1,26 @@
+{% for vrf in vrfs %}
+ip vrf {{vrf.name}}
+	rd {{vrf.rd}}:{{vrf.rd}}
+	route-target both {{vrf.rt}}:{{vrf.rt}}
+{% for ospf in ospfs %}
+router ospf {{ospf.id}} vrf {{vrf.name}}
+	redist bgp 100 subnets
+	network {{ospf.network}} 0.0.0.3 area 0
+
+router bgp 100
+	add ipv4 vrf {{vrf.name}}
+	redist ospf {{ospf.id}}
+{% endfor %}
+{% endfor %}
+
+{% for interface in interface_fors %}
+interface {{interface.name}}
+	ip vrf forwarding {{interface.forwording}}
+	ip address {{interface.ip}}  255.255.255.252
+	no shut
+{% endfor %}
+
+
+
+
+

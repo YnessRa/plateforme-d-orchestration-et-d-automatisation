@@ -1,0 +1,10 @@
+---
+- name: Config PE for l3vpn
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: Config VRF, INT and routing
+      ios_config:
+        src: '/etc/ansible/config_txt/l3vpn/datatxtpe.txt'
+        save_when: changed

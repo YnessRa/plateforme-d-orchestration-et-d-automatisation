@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container pt-2 my-3 ">
+    <form method="POST">
+        {% csrf_token %}
+    <h1 class="w-100 text-center">Ajout L2VPN</h1>
+        <div class="col-6 mx-auto">
+            <div class="row">
+                <div class="col mx-auto">
+
+                        <div class="form-outline my-2">
+                            <label class="form-label">Routeur 1:</label>
+                            <select class="form-control form-control-lg" name="router1">
+                                {% for router in routers %}
+                                <option value="{{router.1}}">{{router.0 }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    
+
+                    
+                        <div class="form-outline my-2">
+                            <label class="form-label">interface:</label>
+                            <select class="form-control form-control-lg mx-auto" id="select-int1" name="int1">
+                            {% for interface in interfaces_pe %}
+                            <option value="{{interface.1}}">{{interface.0 }}</option>
+
+                            {% endfor %}
+                
+                            </select>
+                        </div>
+                
+                        <div class="form-outline my-2">
+                            <label class="form-label">Description:</label>
+                            <textarea class="form-control" required placeholder="description..." name="desc1" id="desc1" rows="2"></textarea>
+                        </div>
+                        
+                        <div class="form-outline my-2">
+                            <label class="form-label">@ router 2:</label>
+                            <input type="text" required placeholder="xxx.xxx.xxx.xxx" name="ip1" id="ip1" class="form-control"  minlength="7" maxlength="15" size="15"  pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+                        </div>
+                    
+                    
+                </div>
+                <div class="col mx-auto">
+
+                    <div class="form-outline my-2">
+                        <label class="form-label">Routeur 2:</label>
+                        <select class="form-control form-control-lg" name="router2">
+                            {% for router in routers %}
+                            <option value="{{router.1}}">{{router.0 }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                
+
+                
+                    <div class="form-outline my-2">
+                        <label class="form-label">interface:</label>
+                        <select class="form-control form-control-lg mx-auto" id="select-int2" name="int2">
+                        {% for interface in interfaces_pe %}
+                        <option value="{{interface.1}}">{{interface.0 }}</option>
+
+                        {% endfor %}
+            
+                        </select>
+                    </div>
+            
+                    <div class="form-outline my-2">
+                        <label class="form-label">Description:</label>
+                        <textarea class="form-control" required placeholder="description..." name="desc2" id="desc2" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-outline my-2">
+                        <label class="form-label">@ router 1:</label>
+                        <input type="text" required placeholder="xxx.xxx.xxx.xxx" name="ip2" id="ip2" class="form-control"  minlength="7" maxlength="15" size="15"  pattern="^((\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.){3}(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$" />
+                    </div>
+
+                
+                
+                </div>
+                
+                
+                
+            </div>   
+            <div class="col">
+                <label class="form-label">VC:</label>
+                <input type="number" required placeholder="pseudowire" name="vc" id="vc" class="form-control" >
+            </div>
+            
+
+            <div class="col my-5">
+                <button type="submit" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Ajouter</button>
+            </div>
+        </div>
+    </form>
+
+
+</div>
+
+
+
+</form>
+</div>
+
+{% endblock %}

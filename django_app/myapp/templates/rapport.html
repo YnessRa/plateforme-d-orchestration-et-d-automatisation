@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container pt-2 my-3 ">
+    <form method="POST">
+        {% csrf_token %}
+         <div class="col-6 mx-auto">
+         <h1 class="w-100 text-center">Rapport</h1>
+            <div class="form-outline my-2">
+                <label class="form-label">Routeur:</label>
+                <select class="form-control form-control-lg" name="router">
+                    {% for router in routers %}
+                    <option value="{{router.1}}">{{router.0 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+
+            <div class="form-outline my-2">
+                <label class="form-label">Verification:</label>
+                <select class="form-control form-control-lg" name="choix">
+                    <option value="shrun">Running configuration</option>
+                    <option value="shiproute">Route</option>
+                    <option value="shipintb">Interfaces</option>
+                    <option value="shipvrf">VRF</option>
+                    <option value="shipprot">Protocols</option>               
+                </select>
+            </div>
+
+         </div>
+         <div class="col my-5">
+            <button id="submit-num" type="submit" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Valider</button>
+          </div>
+
+    </form>
+    {% if result %}
+    <style>
+        .result{
+        font-family : 'Courier New', monospace; 
+            font-size: 10px;
+            color  : #fff;
+            background  : #000;
+            border:#000;
+            width: 100%;
+        }
+    </style>
+        <div class="col-8 mx-auto">
+            <h3>Resultat :</h3>
+            <textarea  class="result" rows="16" readonly>{{result }}</textarea>
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+
+</form>
+</div>
+
+{% endblock %}

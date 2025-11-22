@@ -1,0 +1,49 @@
+---
+hostname: PE22
+interfaces:
+  - name: loopback0
+    ip: 22.22.22.22
+    mask: 255.255.255.0
+  - name: Ethernet1/1
+    description: to P2
+    ip: 10.10.122.2
+    mask: 255.255.255.0
+
+
+eigrps:
+  - id: 1       
+    network: 10.10.121.0
+    mask: 0.0.0.3
+  - id: 1       
+    network: 21.21.21.21
+    mask: 0.0.0.0
+
+ospfs:
+  - id: 1
+    network: 10.10.122.0
+    mask: 0.0.0.3
+    area: 0
+  - id: 1
+    network: 22.22.22.22
+    mask: 0.0.0.0
+    area : 0
+
+neighbors_bgps:
+  - id: 21.21.21.21
+    as: 100
+    loopback: 0
+  - id: 41.41.41.41
+    as: 100
+    loopback: 0
+  - id: 42.42.42.42
+    as: 100
+    loopback: 0
+
+
+
+custumers:
+  - name:
+    redistribute:
+
+  - name:
+    redistribute:      

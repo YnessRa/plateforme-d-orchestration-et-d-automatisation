@@ -1,0 +1,9 @@
+---
+- name: Config L2VPN
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: config l2vpn on router 1 
+      ios_config:
+        src: '/etc/ansible/config_txt/l2vpn/l2vpnrtr1.txt'

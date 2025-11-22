@@ -1,0 +1,9 @@
+---
+- name: Add client L2
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: ADD pseudowire-class
+      ios_config:
+        src: '/etc/ansible/config_txt/pseudowire/pseudo.txt'

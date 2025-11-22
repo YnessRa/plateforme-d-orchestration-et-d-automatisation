@@ -1,0 +1,78 @@
+---
+hostname: PE41
+interfaces:
+  - name: Ethernet1/1
+    description: to P4
+    ip: 10.10.141.2
+    mask: 255.255.255.252
+  - name: loopback0
+    description: null
+    ip: 41.41.41.41
+    mask: 255.255.255.255
+
+vrfs:
+  - name: BH
+    rd: 2:2
+    target_export: 2:2
+    target_import: 2:2
+  - name: biat
+    rd: 1:1
+    target_export: 1:1
+    target_import: 1:1
+
+interface_forw:
+  - interface: Ethernet4/1
+    description: to CE411
+    forwording: biat
+    ip: 192.168.41.1
+    mask: 255.255.255.252
+  - interface : Ethernet4/2
+    description: to CE412
+    forwording: BH
+    ip: 192.168.42.1
+    mask: 255.255.255.252
+
+eigrps:
+  - id: 1       
+    network: 10.10.141.0
+    mask: 0.0.0.3
+  - id: 1       
+    network: 41.41.41.41
+    mask: 0.0.0.0
+
+ospfs:
+  - id: 1
+    network: 10.10.141.0
+    mask: 0.0.0.3
+  - id: 1
+    network: 41.41.41.41
+    mask: 0.0.0.0
+
+rip:
+  - version: 2
+    vrf: biat
+    network: 192.168.41.0
+    bgp_as: 100
+  - version: 2
+    vrf: BH
+    network: 192.168.42.0
+    bgp_as: 100
+
+
+neighbors_bgp:
+  - id: 42.42.42.42
+    as: 100
+    loopback: 0
+  - id: 21.21.21.21
+    as: 100
+    loopback: 0
+  - id: 22.22.22.22
+    as: 100
+    loopback: 0
+
+custumers:
+  - name: biat
+    redistribute: rip
+
+  - name: BH
+    redistribute: rip  

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container pt-2 my-3 ">
+    <form method="POST">
+        {% csrf_token %}
+         <div class="col-6 mx-auto">
+         <h1 class="w-100 text-center">Delete VRF</h1>
+            <div class="form-outline my-2">
+                <label class="form-label">Routeur:</label>
+                <select class="form-control form-control-lg" name="router">
+                    {% for router in routers %}
+                    <option value="{{router.1}}">{{router.0 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-outline my-2">
+                <label class="form-label" >VRF:</label>
+                <input type="text" required name="vrf"  class="form-control" />
+              </div>
+
+         </div>
+         <div class="col my-5">
+            <button type="submit" class="btn btn-primary btn-block mb-4 col-6 mx-auto">Valider</button>
+         </div>
+
+    </form>
+
+
+</div>
+
+
+
+</form>
+</div>
+
+{% endblock %}

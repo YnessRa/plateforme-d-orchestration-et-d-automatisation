@@ -1,0 +1,29 @@
+{% extends 'service/base.html' %}
+{% load static %}
+{% block title %}Home page {% endblock title%}
+
+{% block content %}
+
+
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <div class="container">
+     
+            <div class="row g-0">
+                <div class="col-sm-6 col-md-8" id="header-text">
+                  <h1 id="header-h1">MPLS Services <br></h1>
+                  <p id="header-paragraph">configuration VRF,Interfaces,<br> OSPF,EIGRP,RIP and BGP</p>
+                  <a href="{% url 'createL3VPN' %}" class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row">L3VPN </a>
+                  <a href="{% url 'EIGRP' %}" class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row"> EIGRP</a>
+                  <a href="{% url 'RIP' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row">RIP </a>
+                  <a href="{% url 'OSPF' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row">OSPF </a>
+                  <a href="{% url 'BGP' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row">BGP </a>
+
+                  <a href="{% url 'IP' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row"> IP</a>
+                  <a href="{% url 'Hostname_PE' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row"> Hostname PE</a>
+                  <a href="{% url 'Configuration_Results' %}"class="btn" style="color: white; background-color: #ff0000;"type="submit" id="body-link-row">Configuration Results </a>
+
+                </div>
+
+                
+    </div>
+{% endblock content %}

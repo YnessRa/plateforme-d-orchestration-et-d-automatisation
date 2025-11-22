@@ -1,0 +1,6 @@
+---
+interfaces: 
+  - name: ETH 2/0
+    description: test
+    ip: 192.168.100.1
+    mask: 255.255.255.252

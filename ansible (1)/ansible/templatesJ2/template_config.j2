@@ -1,0 +1,45 @@
+{% for vrf in vrfs %}
+	ip vrf {{vrf.name}}
+	rd {{vrf.rd}}:{{vrf.rd}}
+	route-target both {{vrf.rt}}:{{vrf.rt}}
+	
+{% endfor %}
+
+
+
+
+
+{% for interface in interfaces %}
+	interface {{interface.name}}
+	description {{interface.description}}
+	ip address {{interface.ip}} {{interface.mask}}
+	no shut
+{% endfor %}
+
+
+
+{% for interface in interface_fors %}
+	interface {{interface.name}}
+	ip vrf forwarding {{interface.forwording}}
+	ip address {{interface.ip}}  255.255.255.252
+{% endfor %}
+
+
+
+
+{% for ospf in ospfs %}
+	router ospf {{ospf.id}}
+		network {{ospf.network}} 0.0.0.3 area 0
+{% endfor %}
+
+{% for pseudowire in pseudowires %}
+	pseudowire-class {{pseudowire.pseudowire_class}}
+	encapsulation {{pseudowire.encapsulation}}
+{% endfor %}
+
+{% for interfacel2vpn in interfacesl2vpns %}
+	interface {{interfacel2vpn.name}}
+	description {{interfacel2vpn.description}}
+	mpls ip
+	xconnect {{interfacel2vpn.ipotherside}} {{interfacel2vpn.vc}} encapsulation mpls
+{% endfor %}

@@ -1,0 +1,25 @@
+
+ip vrf BNA
+	rd 66:66
+	route-target both 66:66
+
+router ospf 66 vrf BNA
+	redist bgp 100 subnets
+	network 192.168.200.0 0.0.0.3 area 0
+
+router bgp 100
+	add ipv4 vrf BNA
+	redist ospf 66
+
+
+
+
+interface ETH 2/0
+	ip vrf forwarding BNA
+	ip address 192.168.200.1  255.255.255.252
+	no shut
+
+
+
+
+

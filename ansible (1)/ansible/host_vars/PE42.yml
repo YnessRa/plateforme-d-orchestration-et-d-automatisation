@@ -1,0 +1,74 @@
+---
+hostname: PE42
+interfaces:
+  - name:
+    description:
+    ip:
+    mask:
+  - name:
+    description:
+    ip:
+    mask:    
+
+vrfs:
+  - name:
+    rd:
+    target_export:
+    target_import:
+  - name:
+    rd:
+    target_export:
+    target_import:
+
+eigrps:
+  - id: 1       
+    network: 10.10.121.0
+    mask: 0.0.0.3
+  - id: 1       
+    network: 21.21.21.21
+    mask: 0.0.0.0
+
+ospfs:
+  - id:
+    network:
+    mask:  
+  - id:
+    network:
+    mask:
+  - id:
+    network:
+    mask:
+
+rip:
+  - version:
+    vrf:
+    network:
+    bgp_as:
+  - version:
+    vrf:
+    network:
+    bgp_as:
+
+
+neighbors_bgp:
+  - id:
+    as:
+    loopback:
+  - id:
+    as:
+    loopback:
+  - id:
+    as:
+    loopback:
+  - id:
+    as:
+    loopback:
+
+
+
+custumers:
+  - name:
+    redistribute:
+
+  - name:
+    redistribute:      

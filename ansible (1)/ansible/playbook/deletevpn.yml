@@ -1,0 +1,10 @@
+---
+- name: Delete VPN
+  hosts: '{{ host }}'
+  gather_facts: no 
+
+  tasks:
+    - name: Deelet VPN
+      ios_config:
+        src: '/etc/ansible/config_txt/deletevpn/deletevpn.txt'
+        save_when: modified

@@ -1,0 +1,62 @@
+hostname {{hostname}}
+{% for interface in interfaces %}
+	interface {{interface ['name']}}
+	description {{interface ['description']}}
+	{% if interface.forwording !="" %}
+	forwording {{interface ['forwording']}}
+	{% endif %}
+	ip address {{interface['ip']}} Mask {{interface['mask']}}
+{% endfor %}
+
+{% for vrf in vrfs %}
+	vrf {{vrf['name']}}
+	rd {{vrf['rd']}}
+    target_export {{vrf['target_export']}} 
+    target_import {{vrf['target_import']}}
+{% endfor %}
+
+{% for interface_for in interface_fors %}
+	interface {{interface_for ['interface']}}
+	description {{interface_for ['description']}}
+	forwording {{interface_for ['forwording']}}
+	ip address {{interface_for['ip']}} Mask {{interface_for['mask']}}
+{% endfor %}
+
+
+{% for eigrp in eigrps %}
+	eigrp id {{eigrp['id']}}
+	network {{eigrp['network']}}
+	mask {{eigrp['mask']}}
+{% endfor %}
+
+{% for ospf in ospfs %}
+	ospf id {{ospf['id']}}
+	network {{ospf['network']}}
+	mask {{ospf['mask']}}
+        area {{ospf['area']}}
+{% endfor %}
+
+{% for rip in rips %}
+	vrf  {{rip['vrf']}}
+	bgp_as {{rip['bgp_as']}}
+	network {{rip['network']}}
+{% endfor %}
+
+{% for rip in rips %}
+	router rip
+	version 2
+	no auto-summ
+	network {{rip ['network']}}
+{% endfor %}
+
+
+{% for neighbors_bgp in neighbors_bgps %}
+	id {{neighbors_bgp['id']}}
+	bgp_as {{neighbors_bgp['as']}}
+	network {{neighbors_bgp['loopback']}}
+{% endfor %}
+
+{% for custumer in custumers %}
+	name {{custumer['name']}}
+	redistribute {{custumer['redistribute']}}
+{% endfor %}

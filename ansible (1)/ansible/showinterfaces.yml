@@ -1,0 +1,14 @@
+---
+- hosts: '{{ host }}'
+  gather_facts: false
+  connection: ansible.netcommon.network_cli 
+  tasks:
+      
+      - name: Run cli_command on Cisco IOS
+        ansible.netcommon.cli_command:
+          command: show ip int br
+        register: result
+
+      - name: Display result to terminal window
+        debug:
+          var: result.stdout_lines

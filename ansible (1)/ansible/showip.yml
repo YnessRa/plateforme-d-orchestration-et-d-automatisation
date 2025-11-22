@@ -1,0 +1,17 @@
+---
+- hosts: PE22
+  gather_facts: false
+  connection: ansible.netcommon.network_cli 
+  tasks:
+      
+      - name: Show IP route for Core router
+        ansible.netcommon.cli_command:
+          command: show ip route
+        register: result
+
+      - name: Display result to terminal window
+        debug:
+          var: result.stdout_lines
+
+
+

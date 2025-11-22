@@ -1,0 +1,28 @@
+---
+- hosts: P1
+  gather_facts: no
+  connection: network_cli 
+  tasks:
+      
+      - name: save running config
+        ios_config:
+          backup: yes
+        register: config_output
+
+      - name: Rename backup
+        copy:
+          src: "{{config_output.backup_path}}"
+          dest: "./backup/{{inventory_hostname}}.config"
+
+      - name: remove non config line
+        lineinfile:
+          path: "./backup/{{inventory_hostname}}.config"
+          line: "Building configuration..."
+          state: absent
+
+      - name: Remove non config line -REGEXP
+        lineinfile:
+          path: "./backup/{{inventory_hostname}}.config"
+          regexp: 'Current configuration'
+          state: absent      
+
